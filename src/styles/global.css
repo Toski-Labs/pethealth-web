@@ -141,6 +141,10 @@
     line-height: 1.5;
     color: var(--toski-muted);
   }
+  /* Escopo do Google e outros textos longos sem espaço: quebram em vez de passar da tela no celular. */
+  .legal code {
+    overflow-wrap: anywhere;
+  }
   .legal li strong {
     display: block;
     margin-bottom: 4px;
