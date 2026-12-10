@@ -1,7 +1,7 @@
 ---
 title: Privacy Policy
 lead: Your data and your pets’ data belong to you. Here’s what Pawta keeps, why, and what you can do about it, in plain words.
-updated: "November 23, 2026"
+updated: "December 10, 2026"
 ---
 
 ## Who we are
@@ -78,9 +78,30 @@ The services that make the app work and, on the free plan, our advertising partn
 - **Apple**
   Sign in with Apple, purchases and subscriptions.
 - **Your calendar**
-  If you turn on export (Plus), events go to the iPhone Calendar or Google Calendar you connected.
+  If you turn on export (Plus), events go to the iPhone Calendar or Google Calendar you connected. Google Calendar details are in the Google user data section below.
 - **Google AdMob (advertising partner)**
   Free plan only, to show and measure ads. It isn’t needed for the app to work. Details are in the Ads section above.
+
+## Google user data (Google Calendar)
+
+Pawta can bring your pet’s care reminders to Google Calendar. It’s an optional Pawta Plus feature: it only works if you turn it on yourself, in Settings › Connected calendars, and authorize it with your Google account.
+
+- **A single permission**
+  The app asks only for the `https://www.googleapis.com/auth/calendar.app.created` scope. With it, Pawta creates a calendar called "Pawta" in your Google account and creates, changes and deletes events only in that calendar. The app can’t see or read your other calendars or their events.
+- **What the app sends to Google**
+  The pet care items that go to your calendar: the title (the care item and the pet’s name, like "Flea treatment · Biscuit"), the date and time, the repeat rule and the time zone. The notes carry only the medicine dose or, for the predicted heat, the estimated dates. Each event also carries technical codes so the app can find it again. Visit reasons, clinics, weight and anything you write in notes are never sent.
+- **What the app receives from Google**
+  Only what’s in the Pawta calendar: the calendar’s code and the events in it, with their IDs, so the app can update and delete each one without duplicates. The events aren’t stored in the app or on our servers. Changes made directly in the Pawta calendar, and events added to it by hand, are replaced on the next update.
+- **Where access is kept**
+  Access to your Google account is kept only in your iPhone’s Keychain. The token and your Google account email never reach our servers. In your Pawta account we keep only the Pawta calendar’s code, the model and a code of the device that sends the events, the connection date and your choices of what goes to the calendar.
+- **How we use it**
+  Only to show your pet’s care in your Google Calendar and keep it up to date. Google user data is never sold, never used for ads, never shared with third parties and never used to train artificial intelligence models. Pawta doesn’t generate images or any other content with artificial intelligence.
+- **How long it’s kept**
+  The events stay in the Pawta calendar while the connection is on. If Plus ends, they stay there and stop being updated. Access stays on the iPhone until you disconnect, sign out of Pawta or delete your Pawta account.
+- **Turning it off and deleting**
+  In the app, go to Settings › Connected calendars and tap Disconnect on the Google Calendar row: the app deletes the Pawta calendar and its events from your Google Calendar, revokes access and removes the token from the iPhone. You can also revoke access at any time at [myaccount.google.com/permissions](https://myaccount.google.com/permissions); in that case the Pawta calendar stays in Google Calendar and you can delete it there. When you delete your Pawta account, access is removed from the iPhone, but the Pawta calendar stays in Google Calendar: disconnect first, or delete it in Google Calendar.
+
+Pawta’s use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements.
 
 ## How long we keep it
 

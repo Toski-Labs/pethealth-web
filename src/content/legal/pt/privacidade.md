@@ -1,7 +1,7 @@
 ---
 title: Política de Privacidade
 lead: Seus dados e os dos seus pets são seus. Aqui está, sem juridiquês, o que o Pawta guarda, por quê e o que você pode fazer.
-updated: "23 de novembro de 2026"
+updated: "10 de dezembro de 2026"
 ---
 
 ## Quem somos
@@ -78,9 +78,32 @@ Com os serviços que fazem o app funcionar e, no plano grátis, com o nosso parc
 - **Apple**
   Login com a Apple, compras e assinaturas.
 - **Seu calendário**
-  Se você ligar a exportação (Plus), os eventos vão para o Calendário do iPhone ou o Google Agenda que você conectou.
+  Se você ligar a exportação (Plus), os eventos vão para o Calendário do iPhone ou o Google Agenda que você conectou. Os detalhes do Google Agenda estão na seção Dados do Google, abaixo.
 - **Google AdMob (parceiro de anúncios)**
   Só no plano grátis, para mostrar e medir os anúncios. Não é necessário para o app funcionar. Os detalhes estão na seção Anúncios, acima.
+
+## Dados do Google (Google Agenda)
+
+O Pawta pode levar os lembretes dos cuidados do seu pet para o Google Agenda. É um recurso opcional do Pawta Plus: só funciona se você mesmo ligar, em Ajustes › Calendários conectados, e autorizar com a sua conta Google.
+
+- **Uma permissão só**
+  O app pede só o escopo `https://www.googleapis.com/auth/calendar.app.created`. Com ele, o Pawta cria na sua conta Google um calendário chamado "Pawta" e cria, muda e apaga eventos só nesse calendário. O app não vê nem lê os seus outros calendários nem os eventos deles.
+- **O que o app envia ao Google**
+  Os cuidados do seu pet que vão para a agenda: o título (o nome do cuidado e o do pet, como "Antipulgas · Paçoca"), a data e a hora, a repetição e o fuso horário. Nas notas, vai só a dose dos remédios ou, na previsão do cio, as datas estimadas. Cada evento leva também códigos técnicos para o app reencontrá-lo. Motivo de consulta, clínica, peso e o que você escreve nas observações não vão.
+- **O que o app recebe do Google**
+  Só o que está no calendário Pawta: o código do calendário e os eventos que estão nele, com os IDs, para o app atualizar e apagar cada um sem duplicar. Os eventos não ficam guardados no app nem nos nossos servidores. Mudanças feitas direto no calendário Pawta, e eventos criados à mão nele, são substituídas na atualização seguinte.
+- **Onde fica o acesso**
+  O acesso à sua conta Google fica só no Keychain do seu iPhone. O token e o e-mail da conta Google nunca vão para os nossos servidores. Na sua conta do Pawta, guardamos só o código do calendário Pawta, o modelo e um código do aparelho que envia os eventos, a data da conexão e as suas escolhas do que vai para a agenda.
+- **Para que usamos**
+  Só para mostrar os cuidados do seu pet no seu Google Agenda e mantê-los atualizados. Os dados do Google não são vendidos, não são usados para anúncios, não são passados a terceiros e não são usados para treinar modelos de inteligência artificial. O Pawta não gera imagens nem outros conteúdos com inteligência artificial.
+- **Por quanto tempo**
+  Os eventos ficam no calendário Pawta enquanto a conexão estiver ligada. Se o Plus acabar, eles ficam lá e param de ser atualizados. O acesso fica no iPhone até você desconectar, sair da conta do Pawta ou excluí-la.
+- **Desligar e apagar**
+  No app, em Ajustes › Calendários conectados, toque em Desconectar na linha do Google Agenda: o app apaga do seu Google Agenda o calendário Pawta e os eventos dele, revoga o acesso e apaga o token do iPhone. Você também pode revogar o acesso a qualquer momento em [myaccount.google.com/permissions](https://myaccount.google.com/permissions); nesse caso, o calendário Pawta fica no Google Agenda e você pode apagá-lo por lá. Ao excluir a conta do Pawta, o acesso sai do iPhone, mas o calendário Pawta continua no Google Agenda: desconecte antes ou apague-o pelo Google Agenda.
+
+O uso e a transferência, pelo Pawta, de informações recebidas das APIs do Google para qualquer outro app seguem a [Política de Dados do Usuário dos Serviços de API do Google](https://developers.google.com/terms/api-services-user-data-policy), incluindo os requisitos de Uso Limitado. No original, em inglês:
+
+"Pawta's use and transfer to any other app of information received from Google APIs will adhere to the [Google API Services User Data Policy](https://developers.google.com/terms/api-services-user-data-policy), including the Limited Use requirements."
 
 ## Por quanto tempo
 
