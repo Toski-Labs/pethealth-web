@@ -1,35 +1,78 @@
 # Pawta — site
 
-Site do app Pawta, da Toski Labs: https://pawta.toski-labs.com.br
+Site do Pawta, o app da Toski Labs para cuidar da saúde do pet (vacinas, remédios, consultas, peso e lembretes): apresentação do app, suporte e política de privacidade, em português e inglês.
+
+No ar em **https://pawta.toski-labs.com.br**
 
 O app se chamava PetHealthTracker. O endereço antigo, `pethealth.toski-labs.com.br`, responde 301 para a mesma página no novo.
 
-Estático, em português e inglês, sem cookies nem analytics. O único código de terceiros é o Firebase Remote Config das datas especiais (Halloween, Natal), baixado depois da página carregar e no máximo a cada 12 h; veja [`docs/PLANO.md`](docs/PLANO.md) › Datas especiais.
-
 ## Stack
 
-- [Astro 7](https://astro.build) + TypeScript (strict), 100% estático
+- [Astro 7](https://astro.build) + TypeScript (strict), site 100% estático
 - Tailwind CSS 4 (via `@tailwindcss/vite`)
 - [Toski DS](https://toski-labs.github.io/toski-ds/) (`@toski-labs/ds`, tema `pawta`): tokens, ícones e componentes React renderizados só no build, sem JavaScript no navegador
-- Outfit servida pelo próprio site (`@fontsource-variable/outfit`)
+- Fonte Outfit servida pelo próprio site (`@fontsource-variable/outfit`)
 - Firebase Hosting, projeto `toski-labs`: site `pawta-toskilabs` (target `pawta`, o site) e `pethealth-toskilabs` (target `pethealth`, só os 301 do endereço antigo, pasta `redirect/`)
+- Firebase Remote Config só para as datas especiais (Halloween, Natal), baixado depois da página carregar e no máximo a cada 12 h
+
+Sem cookies e sem analytics.
 
 ## Rodando
 
 Precisa de Node 22.12 ou mais novo.
 
-| Comando                    | O que faz                                                         |
-| :------------------------- | :---------------------------------------------------------------- |
-| `npm install`              | Instala as dependências                                           |
-| `npm run dev`              | Servidor local em `localhost:4321`                                |
-| `npm run build`            | Gera o site em `dist/` (antes, gera ícones e cards OG do DS)      |
-| `npm run preview`          | Abre o `dist/` localmente                                         |
-| `npm run deploy`           | Gera o site e publica no Firebase Hosting, site `pawta` (só quando você rodar) |
-| `npm run deploy:redirect`  | Publica os 301 do endereço antigo, site `pethealth` (só quando você rodar) |
-| `npm run ci`               | Tudo o que precisa passar antes de um PR (veja abaixo)            |
+| Comando                   | O que faz                                                    |
+| :------------------------ | :----------------------------------------------------------- |
+| `npm install`             | Instala as dependências                                      |
+| `npm run dev`             | Servidor local em `localhost:4321`                           |
+| `npm run build`           | Gera o site em `dist/` (antes, gera ícones e cards OG do DS) |
+| `npm run preview`         | Abre o `dist/` localmente, igual ao publicado                |
+| `npm run ci`              | Todas as checagens que precisam passar antes de um PR        |
+| `npm run deploy`          | Gera o site e publica o site `pawta`                         |
+| `npm run deploy:redirect` | Publica os 301 do endereço antigo (site `pethealth`)         |
 
-`npm run ci` roda: `astro check`, build, `check:csp` (sem `style=` inline, hashes da CSP), `check:seo` (inclui o sitemap: exatamente as 6 páginas, nenhum `.xml`), `check:links`, `check:redirects` (os 301 do site antigo no `firebase.json`), `check:cache` (`no-cache` em tudo, menos `/_astro/`, com cache longo), `check:jsonld`, axe e Lighthouse CI. Na primeira vez, `npx playwright install chromium`.
+`npm run ci` roda `astro check`, build, `check:csp` (sem `style=` inline, hashes da CSP), `check:datas`, `check:seo` (inclui o sitemap: exatamente as 6 páginas), `check:links`, `check:redirects` (os 301 do `firebase.json`), `check:cache`, `check:jsonld`, axe e Lighthouse CI. Na primeira vez: `npx playwright install chromium`.
 
-O deploy é manual (`npm run deploy` e `npm run deploy:redirect`, com `firebase login` feito antes); este repositório não faz deploy no CI.
+## Publicando
 
-O plano, as decisões e as pendências do DS estão em [`docs/PLANO.md`](docs/PLANO.md).
+O deploy é manual; o CI do GitHub só roda as checagens no PR.
+
+```sh
+npm run deploy           # npm run build && firebase deploy --only hosting:pawta
+npm run deploy:redirect  # firebase deploy --only hosting:pethealth
+```
+
+A primeira vez: `npm install -g firebase-tools` e `firebase login`. Os targets ficam no `.firebaserc`; cache, URLs limpas e os 301 ficam no `firebase.json`.
+
+## Páginas
+
+Português:
+
+- https://pawta.toski-labs.com.br
+- https://pawta.toski-labs.com.br/suporte
+- https://pawta.toski-labs.com.br/privacidade
+
+Inglês:
+
+- https://pawta.toski-labs.com.br/en
+- https://pawta.toski-labs.com.br/en/support
+- https://pawta.toski-labs.com.br/en/privacy
+
+A 404 é bilíngue e fica fora do sitemap. O `pawta-toskilabs.web.app` continua respondendo, mas o endereço oficial é o `pawta.toski-labs.com.br`.
+
+## App Store
+
+Os endereços cadastrados no App Store Connect. Não mudar estas rotas.
+
+| Campo                   | Português                                   | Inglês                                     |
+| :---------------------- | :------------------------------------------ | :----------------------------------------- |
+| Política de privacidade | https://pawta.toski-labs.com.br/privacidade | https://pawta.toski-labs.com.br/en/privacy |
+| Suporte                 | https://pawta.toski-labs.com.br/suporte     | https://pawta.toski-labs.com.br/en/support |
+
+## Sites da Toski Labs
+
+- Toski Labs: https://toski-labs.com.br
+- Pawta: https://pawta.toski-labs.com.br
+- Koti: https://koti.toski-labs.com.br
+
+Plano, decisões e pendências do site: [`docs/PLANO.md`](docs/PLANO.md).
