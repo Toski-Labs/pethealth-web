@@ -1,11 +1,9 @@
 ---
 /** Página do app (PT e EN). */
-import { Button, buttonClasses, Card, CheckList, Icon, IconBox, SectionHeading } from '@toski-labs/ds';
+import { Button, buttonClasses, Card, CheckList, Icon, IconBox, Kicker, Pill, ProductIcon, SectionHeading } from '@toski-labs/ds';
 import type { IconName } from '@toski-labs/ds';
-import Art from '../brand/Art.astro';
 import PdfCard from '../brand/PdfCard.astro';
 import PhoneMock from '../brand/PhoneMock.astro';
-import { appIcon } from '../../lib/art';
 import { anchors, getLang, href } from '../../i18n/ui';
 
 const lang = getLang(Astro.currentLocale);
@@ -103,7 +101,7 @@ const t = {
 <!-- Topo -->
 <section aria-labelledby="inicio-titulo" class="page flex flex-wrap items-center gap-10 pt-4 pb-16 sm:pt-8 md:flex-nowrap md:gap-14 md:pb-24">
   <div class="flex min-w-0 flex-[1_1_360px] flex-col gap-5 sm:gap-5.5">
-    <Art items={appIcon('hero', 96)} class="icone-app shrink-0 self-start overflow-hidden rounded-[22%] [&_svg]:size-16 sm:[&_svg]:size-24" />
+    <ProductIcon product="pawta" variant="auto" size={96} className="icone-app shrink-0 self-start overflow-hidden rounded-[22%] [&_svg]:size-16 sm:[&_svg]:size-24" />
     <span class="icone-data size-16 self-start sm:size-24" aria-hidden="true"></span>
     <div class="flex flex-col gap-3">
       <h1 id="inicio-titulo" class="text-[clamp(40px,5.2vw,64px)] leading-[1.04] font-semibold tracking-tight [overflow-wrap:anywhere] max-[359px]:text-[34px]">
@@ -153,31 +151,22 @@ const t = {
   </div>
 </section>
 
-<!-- Destaque: PDF. Cartão Índigo cheio. TODO(ds): Card variant="feature", Kicker/CheckList tone="feature" e Pill "plus-inverse". -->
+<!-- Destaque: PDF. Cartão de destaque cheio; raio de 32 do canvas (SiteApp), acima do panel (28) do DS. -->
 <section aria-labelledby="pdf-titulo" class="page pb-16 sm:pb-24">
-  <div class="flex flex-wrap items-center gap-x-16 gap-y-10 rounded-4xl bg-feature-card p-6 text-on-feature-card sm:p-12">
+  <Card variant="feature" radius="panel" className="flex flex-wrap items-center gap-x-16 gap-y-10 rounded-4xl! p-6 sm:p-12">
     <div class="flex min-w-0 flex-[1_1_420px] flex-col gap-4.5">
       <div class="flex flex-wrap items-center gap-2.5">
-        <p class="text-[13px] font-semibold tracking-[0.06em] text-on-feature-card-accent uppercase">{t.pdfKicker}</p>
-        <span class="inline-flex h-[26px] items-center rounded-full bg-on-feature-card px-2.5 text-xs font-semibold tracking-[0.04em] whitespace-nowrap text-feature-card">PLUS</span>
+        <Kicker tone="feature">{t.pdfKicker}</Kicker>
+        <Pill variant="plus-inverse">PLUS</Pill>
       </div>
       <h2 id="pdf-titulo" class="text-[clamp(30px,3.6vw,44px)] leading-[1.08] font-semibold tracking-[-0.02em] text-balance text-on-feature-card-accent">{t.pdfTitle}</h2>
       <p class="max-w-130 text-base leading-[1.55] text-on-feature-card-muted sm:text-lg">{t.pdfBody}</p>
-      <ul role="list" class="mt-1 flex flex-col gap-3.5">
-        {
-          t.pdfList.map((item) => (
-            <li class="flex gap-3 text-base leading-[1.45] text-on-feature-card">
-              <Icon name="check" size={20} stroke={2.4} className="mt-px shrink-0 text-on-feature-card-accent" />
-              <span>{item}</span>
-            </li>
-          ))
-        }
-      </ul>
+      <CheckList items={t.pdfList} tone="feature" className="mt-1" />
     </div>
     <div class="flex min-w-0 flex-[1_1_320px] justify-center">
       <PdfCard />
     </div>
-  </div>
+  </Card>
 </section>
 
 <!-- Grátis e Pawta Plus -->
