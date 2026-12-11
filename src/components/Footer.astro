@@ -1,8 +1,6 @@
 ---
-import { AppIcon } from '@toski-labs/ds';
-import Art from './brand/Art.astro';
+import { AppIcon, ProductIcon } from '@toski-labs/ds';
 import Wordmark from './brand/Wordmark.astro';
-import { appIcon } from '../lib/art';
 import { getLang, href, LAB_URL, useTranslations } from '../i18n/ui';
 
 const lang = getLang(Astro.currentLocale);
@@ -16,7 +14,7 @@ const titleClass = 'mb-1.5 text-[13px] font-semibold uppercase tracking-[0.06em]
     <div class="flex flex-wrap justify-between gap-8">
       <div class="flex max-w-80 flex-col gap-3">
         <div class="flex items-center gap-2.5">
-          <Art items={appIcon('ftr', 36)} class="shrink-0 overflow-hidden rounded-[22%]" />
+          <ProductIcon product="pawta" variant="auto" size={36} className="shrink-0 overflow-hidden rounded-[22%]" />
           <Wordmark class="text-[22px]" onDark />
         </div>
         <p class="text-[15px] leading-normal text-footer-muted">{t('site.tagline')}</p>

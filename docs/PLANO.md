@@ -1,7 +1,7 @@
 # Site do Pawta — plano de desenvolvimento
 
 Fonte da verdade visual: canvas `site-pethealth` (SiteApp, SitePrivacidade/PrivacyEN, SiteSuporte/SupportEN, Site404). Base de código: `toski-labs-web` (somente leitura).
-Stack: Astro 7 + TypeScript (strict) + Tailwind 4. Toski DS (`@toski-labs/ds` 0.6.0, fixado) como fonte única de tokens, componentes e assets. Hospedagem: Firebase Hosting, projeto `toski-labs`: site `pawta-toskilabs` em https://pawta.toski-labs.com.br; o `pethealth-toskilabs` (https://pethealth.toski-labs.com.br) só redireciona (ver "Pawta").
+Stack: Astro 7 + TypeScript (strict) + Tailwind 4. Toski DS (`@toski-labs/ds` 0.12.0, fixado) como fonte única de tokens, componentes e assets. Hospedagem: Firebase Hosting, projeto `toski-labs`: site `pawta-toskilabs` em https://pawta.toski-labs.com.br; o `pethealth-toskilabs` (https://pethealth.toski-labs.com.br) só redireciona (ver "Pawta").
 Regra: tudo gratuito, site estático, sem cookies, sem analytics. O único código de terceiros é o Firebase Remote Config das datas especiais, baixado depois do load e no máximo a cada 12 h (a política de privacidade diz isso).
 
 ## Decisões
@@ -17,19 +17,21 @@ Regra: tudo gratuito, site estático, sem cookies, sem analytics. O único códi
 - `<meta name="apple-itunes-app">` pronto e desligado: liga com `APP_STORE_ID` em `src/i18n/ui.ts`.
 - Imagens de Open Graph (1200 × 630, PT e EN), ícones e favicon são gerados do DS por `scripts/generate-assets.mjs` (prebuild); a saída fica no `.gitignore`.
 - CSP em `<meta>` (hashes calculados pelo Astro; o do script do tema vem de `src/lib/theme-script.mjs`), com `frame-ancestors 'none'` no `firebase.json`. Os hashes não cobrem atributos `style="…"`: `scripts/csp.mjs` falha se algum HTML gerado tiver `style=`, `on*=` ou `javascript:`. Sem `'unsafe-inline'`.
-- Por isso não usamos `ProductIcon`, `ProductMascot` nem `Mascot` do DS (emitem `style=`): a arte vem dos SVGs do DS (`@toski-labs/ds/products/pawta/…`), inline, em `src/lib/art.ts`.
+- A arte vem dos componentes do DS, que desde a 0.12.0 não emitem `style=`: `ProductIcon variant="auto"` (cabeçalho, rodapé e topo; o claro ou o escuro conforme o tema) e `ProductMascot art="pair-fallen-ball"` no 404. O `src/lib/art.ts` saiu.
 - Lighthouse: 100 em desempenho, acessibilidade, boas práticas e SEO nas 6 páginas indexáveis. A 404 (noindex e status 404) fica com desempenho e acessibilidade; SEO e boas práticas caem por definição (`is-crawlable`, `errors-in-console`).
 - `connect-src 'self'` na CSP: o Lighthouse baixa o `robots.txt` de dentro da página, e com `'none'` o SEO perde pontos.
 
 ## Pendências do DS
-Nada disso foi editado no DS. Cada item vive em `src/styles/global.css` como variável local com o nome do token pedido e `TODO(ds)`; quando o DS publicar, apagar o bloco.
-1. **`--toski-feature-card` e `--toski-on-feature-card`** exportados para a web (CSS e Tailwind: `bg-feature-card`, `text-on-feature-card`). Os valores já existem no `tokens.json` (`themes.pawta.featureCard` `#3E4C8A` claro / `#2C376A` escuro; `onFeatureCard` `#FFF8EE`), mas só saem para o app (`mobile.json`, Swift).
-2. **Texto sobre o cartão de destaque:** `--toski-on-feature-card-accent` (`#C9D0F2`: título da seção e checks) e `--toski-on-feature-card-muted` (`rgb(255 248 238 / .8)`: texto corrido).
-3. **Variantes de componente:** `Card variant="feature"`, `Kicker tone="feature"`, `CheckList tone="feature"` e `Pill variant="plus-inverse"` (fundo creme, letra Índigo). Hoje o bloco do PDF usa marcação local.
-4. **Arte do 404:** dupla sem coração e a bolinha caída à direita (hoje composta em `src/lib/art.ts` com `pair-base-*` e `ball-indigo-*`). Além disso, a `ball-indigo-light` do DS é Índigo (`#3E4C8A`); o canvas usa lilás (`#A9B4E8`) também no claro.
-5. **Folha de PDF sempre clara:** `--toski-sheet`, `-sheet-ink`, `-sheet-muted`, `-sheet-line`, `-sheet-rule`, `-sheet-badge`, `-sheet-badge-ink`, `-sheet-avatar` (hoje valores do `PdfCard` da Toski). O `surface` do DS escurece no tema escuro e não serve.
-6. **Cores do rodapé e do celular ilustrado:** `--toski-footer-accent` (`#A9B4E8`, destaque do produto sobre o rodapé, que é escuro nos dois temas), `--toski-phone-bezel` (`#1B1511`) e `--toski-pet-avatar-2` (`#8FA07C`, `mobile.pet.avatars[1]`; o DS só exporta a lista para o app).
-7. **CSP:** `Mascot`, `ProductIcon` e `ProductMascot` emitem `style="…"` (largura, `display`, variáveis de cor). Pedido: usar classes ou atributos de apresentação, sem `style=`. Até lá, não usamos os três.
+Os itens 1 a 7 entraram no DS 0.12.0 (10 dez 2026) e o bloco `TODO(ds)` do `global.css` saiu:
+1. `feature-card` e `on-feature-card` na web, no tema Pawta (`bg-feature-card`, `text-on-feature-card`). ✅
+2. `on-feature-card-accent` (`#C9D0F2`) e `on-feature-card-muted` (creme a 80 %). ✅
+3. `Card variant="feature"`, `Kicker tone="feature"`, `CheckList tone="feature"` e `Pill variant="plus-inverse"`, usados no bloco do PDF. O cartão mantém o raio de 32 do canvas (`rounded-4xl!`, acima do `panel` de 28). ✅
+4. Arte do 404: `ProductMascot art="pair-fallen-ball"`, com a bolinha lilás (`#A9B4E8`) também no claro, como no quadro `Site404`. ✅
+5. Folha do PDF sempre clara: `data-theme="light"` no `PdfCard`, com os tokens comuns (`surface`, `ink`, `muted`, `line`, `tint`, `critical-bg`, `critical`, `pet-avatar-1`) no lugar dos 8 `sheet-*`. ✅
+6. `footer-accent`, `phone-bezel` e `pet-avatar-2` na web. ✅
+7. CSP: `Mascot`, `ProductIcon` e `ProductMascot` sem `style=`. ✅
+
+Fica para a 0.13.0 do DS (leva própria depois do Natal):
 8. **Datas especiais:** tokens sazonais (`--data-noite` `#2B2340`, `--data-abobora` `#E8873A`, `--data-natal` `#C8402E`, `--data-natal-texto` `#FFFFFF`, `--data-hero-halloween` `#E3DCF0`, `--data-hero-natal` `#F6E3DF`, hoje em `src/styles/datas.css`), a dupla fantasiada (claro e escuro), os ícones das datas e os enfeites (`public/datas/`), e o script do `<head>` que escolhe a data (`src/lib/datas-especiais.mjs`), para este site e o da Toski Labs não se separarem.
 
 ## Fases
